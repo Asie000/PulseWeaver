@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: pulseweaver
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:sqlite:${PULSE_DB_PATH:./data/pulseweaver.db}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 1
+      connection-timeout: 10000
+      data-source-properties:
+        journal_mode: WAL
+        synchronous: NORMAL
+        busy_timeout: 10000
+        foreign_keys: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+  jackson:
+    default-property-inclusion: non_null
+  ai:
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiDecisionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiResponsesChatAutoConfiguration
+
+server:
+  port: ${SERVER_PORT:8088}
+  shutdown: graceful
+  compression:
+    enabled: true
+
+pulse:
+  admin-username: ${PULSE_ADMIN_USERNAME:admin}
+  admin-password: ${PULSE_ADMIN_PASSWORD:admin123}
+  jwt-secret: ${PULSE_JWT_SECRET:pulseweaver-dev-jwt-secret-key-at-least-32-bytes-long}
+  master-key: ${PULSE_MASTER_KEY:pulseweaver-dev-master-key-change-in-production}
+  timezone: Asia/Shanghai
+  seed-demo: ${PULSE_SEED_DEMO:true}
+  strict-security: ${PULSE_STRICT_SECURITY:false}
+  ssrf-allow-private: ${PULSE_SSRF_ALLOW_PRIVATE:true}
+  trusted-proxies: ${PULSE_TRUSTED_PROXIES:}
+  cors-allowed-origins: ${PULSE_CORS_ORIGINS:http://localhost:5173,http://localhost:8088,http://127.0.0.1:5173,http://127.0.0.1:8088}
+  collect:
+    enabled: ${PULSE_COLLECT_ENABLED:true}
+    interval-ms: ${PULSE_COLLECT_INTERVAL_MS:600000}
+    initial-delay-ms: ${PULSE_COLLECT_INITIAL_DELAY_MS:30000}
+  cluster:
+    window-hours: 72
+    threshold: 0.82
+
+logging:
+  level:
+    root: INFO
+    com.pulseweaver: INFO
