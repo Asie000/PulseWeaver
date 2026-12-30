@@ -38,7 +38,7 @@ public class WebConfig {
     public CorsFilter corsFilter(PulseProperties props) {
         CorsConfiguration cfg = new CorsConfiguration();
         cfg.setAllowedOriginPatterns(props.getCorsAllowedOrigins() == null || props.getCorsAllowedOrigins().isEmpty()
-                ? List.of("http://localhost:5173", "http://localhost:8088") : props.getCorsAllowedOrigins());
+                ? List.of("http://localhost:5175", "http://localhost:8088") : props.getCorsAllowedOrigins());
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Mcp-Session-Id", "MCP-Protocol-Version"));
         cfg.setExposedHeaders(List.of("Mcp-Session-Id", "Content-Disposition"));

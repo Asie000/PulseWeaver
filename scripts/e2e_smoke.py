@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end live smoke test against a running PulseWeaver instance (default http://localhost:8080).
+"""End-to-end live smoke test against a running PulseWeaver instance (default http://localhost:8088).
 
 Starts a local mock RSS server supporting ETag/304, then verifies:
 login -> feed fetch + 304 -> pipeline ingest -> push preview/split/idempotency ->

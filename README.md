@@ -62,7 +62,7 @@ java -jar target/pulseweaver-1.0.0.jar
 ./mvnw.cmd spring-boot:run        # Windows（Git Bash 中请用 cmd //c "mvnw.cmd spring-boot:run"）
 ./mvnw spring-boot:run            # Linux/macOS
 
-# 2. 前端热更新开发（Vite 默认 5173，已在 CORS 白名单中）
+# 2. 前端热更新开发（Vite 固定 5175，已在 CORS 白名单中）
 cd frontend && npm ci && npm run dev
 ```
 
@@ -79,7 +79,7 @@ cd frontend && npm ci && npm run dev
 | `PULSE_JWT_SECRET` | 内置开发密钥 | JWT HMAC-SHA256 密钥，至少 32 字节 |
 | `PULSE_MASTER_KEY` | 内置开发密钥 | AES-GCM 主密钥。**注意：更换后旧库中已加密的 API Key / Secret 无法解密，需重新录入** |
 | `PULSE_SEED_DEMO` | `true`（Docker 为 `false`） | 是否注入演示事件与 Trace（默认推送任务无论是否开启都会补齐） |
-| `PULSE_CORS_ORIGINS` | `http://localhost:5173,http://localhost:8088,...` | 允许的跨域来源白名单 |
+| `PULSE_CORS_ORIGINS` | `http://localhost:5175,http://localhost:8088,...` | 允许的跨域来源白名单 |
 | `PULSE_COLLECT_ENABLED` | `true` | 是否启用后台定时抓取 |
 | `PULSE_COLLECT_INTERVAL_MS` | `600000`（10 分钟） | 定时抓取间隔（启动后 30 秒首次执行） |
 | `PULSE_STRICT_SECURITY` | `false` | 设为 `true` 时，若仍为默认弱口令/默认密钥或密钥长度不足，启动直接失败 |

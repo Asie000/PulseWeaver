@@ -58,7 +58,7 @@ pulse:
   strict-security: ${PULSE_STRICT_SECURITY:false}
   ssrf-allow-private: ${PULSE_SSRF_ALLOW_PRIVATE:true}
   trusted-proxies: ${PULSE_TRUSTED_PROXIES:}
-  cors-allowed-origins: ${PULSE_CORS_ORIGINS:http://localhost:5173,http://localhost:8088,http://127.0.0.1:5173,http://127.0.0.1:8088}
+  cors-allowed-origins: ${PULSE_CORS_ORIGINS:http://localhost:5175,http://localhost:8088,http://127.0.0.1:5175,http://127.0.0.1:8088}
   collect:
     enabled: ${PULSE_COLLECT_ENABLED:true}
     interval-ms: ${PULSE_COLLECT_INTERVAL_MS:600000}

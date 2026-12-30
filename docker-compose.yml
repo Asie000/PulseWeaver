@@ -4,7 +4,7 @@ services:
     container_name: pulseweaver
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8088:8080"
     environment:
       SERVER_PORT: 8080
       PULSE_DB_PATH: /app/data/pulseweaver.db
@@ -12,8 +12,8 @@ services:
       PULSE_ADMIN_PASSWORD: ${PULSE_ADMIN_PASSWORD:-admin123}
       PULSE_JWT_SECRET: ${PULSE_JWT_SECRET:-please-change-jwt-secret-32-bytes-minimum}
       PULSE_MASTER_KEY: ${PULSE_MASTER_KEY:-please-change-master-key}
-      PULSE_PUBLIC_URL: ${PULSE_PUBLIC_URL:-http://localhost:8080}
-      PULSE_CORS_ORIGINS: ${PULSE_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      PULSE_PUBLIC_URL: ${PULSE_PUBLIC_URL:-http://localhost:8088}
+      PULSE_CORS_ORIGINS: ${PULSE_CORS_ORIGINS:-http://localhost:8088,http://127.0.0.1:8088}
       PULSE_SEED_DEMO: ${PULSE_SEED_DEMO:-false}
       PULSE_STRICT_SECURITY: ${PULSE_STRICT_SECURITY:-false}
       PULSE_SSRF_ALLOW_PRIVATE: ${PULSE_SSRF_ALLOW_PRIVATE:-true}

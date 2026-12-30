@@ -16,7 +16,7 @@ public class PulseProperties {
     private boolean ssrfAllowPrivate = true;
     private java.util.List<String> trustedProxies = new java.util.ArrayList<>();
     private java.util.List<String> corsAllowedOrigins = new java.util.ArrayList<>(java.util.List.of(
-            "http://localhost:5173", "http://localhost:8088", "http://127.0.0.1:5173", "http://127.0.0.1:8088"));
+            "http://localhost:5175", "http://localhost:8088", "http://127.0.0.1:5175", "http://127.0.0.1:8088"));
     private Collect collect = new Collect();
     private Cluster cluster = new Cluster();
 
