@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, GitMerge, Layers, MessageSquareText, RefreshCw, Search, Scissors, Send, VolumeX } from 'lucide-react';
-import { api, patch, post } from '../api';
+import { api, downloadAuth, patch, post } from '../api';
 import type { Row } from '../types';
 import { Badge, Button, Card, Drawer, Empty, Field, InlineMd, Modal, cn, inputCls, scoreTone, statusTone, useToast, fmtTime } from '../components/ui';
 
@@ -99,6 +99,38 @@ export default function Events({ initialOpenId, onAskEvent }: { initialOpenId?: 
             </div>
           )}
           {mergeMode && <Button size="sm" disabled={selected.length < 2} onClick={() => doMerge(mergeTargetId || selected[0])}>合并所选 ({selected.length})</Button>}
+          {mergeMode && selected.length > 0 && (
+            <>
+              <Button size="sm" variant="outline" onClick={async () => {
+                try {
+                  const r = await post('/events/batch-status', { eventIds: selected, status: 'ARCHIVED' });
+                  toast(`已归档 ${r.updated} 条事件`);
+                  setSelected([]); setMergeMode(false); load();
+                } catch (e: any) { toast(e.message, 'error'); }
+              }}>批量归档</Button>
+              <Button size="sm" variant="outline" onClick={async () => {
+                try {
+                  const r = await post('/events/batch-status', { eventIds: selected, status: 'NOISE' });
+                  toast(`已标记 ${r.updated} 条为噪音`);
+                  setSelected([]); setMergeMode(false); load();
+                } catch (e: any) { toast(e.message, 'error'); }
+              }}>标为噪音</Button>
+            </>
+          )}
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={async () => {
+              const params = new URLSearchParams({ limit: '50' });
+              if (q) params.set('q', q);
+              if (category !== '全部') params.set('category', category);
+              if (status !== 'ALL') params.set('status', status);
+              try {
+                await downloadAuth(`/events/export-digest?${params.toString()}`, `pulseweaver-digest-${new Date().toISOString().slice(0, 10)}.md`);
+                toast('情报简报已导出');
+              } catch (e: any) { toast(e.message, 'error'); }
+            }}
+          ><Download className="h-3.5 w-3.5" />导出简报</Button>
           <Button size="sm" variant="outline" onClick={load}><RefreshCw className="h-3.5 w-3.5" />刷新</Button>
         </div>
       </div>

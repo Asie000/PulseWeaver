@@ -1,5 +1,7 @@
 package com.pulseweaver;
 
+import com.pulseweaver.common.Json;
+
 import com.jayway.jsonpath.JsonPath;
 import com.pulseweaver.bot.AgentTools;
 import com.pulseweaver.collect.FeedParser;
@@ -368,5 +370,34 @@ class PulseWeaverIntegrationTest {
         mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"bruteforce_user\",\"password\":\"bad-again\"}"))
                 .andExpect(status().is(429));
+    }
+
+    @Test
+    void exportDigestAndBatchStatusWork() throws Exception {
+        MvcResult evRes = mvc.perform(withAuth(get("/api/v1/events?limit=5"))).andExpect(status().isOk()).andReturn();
+        List<Map<String, Object>> items = (List<Map<String, Object>>) ((Map<String, Object>) Json.map(evRes.getResponse().getContentAsString()).get("data")).get("items");
+
+        MvcResult digestRes = mvc.perform(withAuth(get("/api/v1/events/export-digest?limit=10")))
+                .andExpect(status().isOk())
+                .andReturn();
+        String md = digestRes.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(md.contains("# PulseWeaver 情报简报"));
+
+        if (!items.isEmpty()) {
+            long firstId = ((Number) items.get(0).get("id")).longValue();
+            String prevStatus = String.valueOf(items.get(0).get("status"));
+            mvc.perform(withAuth(post("/api/v1/events/batch-status"))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(Json.write(Map.of("eventIds", List.of(firstId), "status", "ARCHIVED"))))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.updated").value(1));
+            // Restore original status so other tests remain unaffected
+            if (List.of("SUMMARIZED", "NOISE", "ARCHIVED", "SCORED").contains(prevStatus)) {
+                mvc.perform(withAuth(post("/api/v1/events/batch-status"))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(Json.write(Map.of("eventIds", List.of(firstId), "status", prevStatus))))
+                        .andExpect(status().isOk());
+            }
+        }
     }
 }
